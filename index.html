@@ -141,7 +141,7 @@
     background: rgba(200, 29, 107, 0.08);
     transform: translateY(-1px);
   }
-  .ig svg { width: 17px; height: 17px; opacity: 0.85; }
+  .ig svg { width: 17px; height: 17px; }
 
   /* signup */
   .signup {
@@ -149,55 +149,12 @@
     flex-direction: column;
     align-items: center;
     gap: 0.9rem;
-    width: 100%;
-    max-width: 380px;
   }
 
   .signup p.lead {
     font-style: italic;
     color: var(--muted);
     font-size: 0.98rem;
-  }
-
-  form.mc-form {
-    display: flex;
-    width: 100%;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 0.4rem;
-    transition: border-color 0.3s ease;
-  }
-  form.mc-form:focus-within { border-color: var(--red); }
-
-  form.mc-form input[type="email"] {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--cream);
-    font-family: 'EB Garamond', serif;
-    font-size: 1rem;
-    padding: 0.5rem 0.2rem;
-  }
-  form.mc-form input[type="email"]::placeholder { color: var(--muted); }
-
-  form.mc-form button {
-    background: transparent;
-    border: none;
-    color: var(--gold);
-    font-family: 'EB Garamond', serif;
-    font-style: italic;
-    font-size: 0.95rem;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    padding: 0.5rem 0.4rem;
-    transition: color 0.3s ease;
-  }
-  form.mc-form button:hover { color: var(--red); }
-
-  .form-msg {
-    font-size: 0.82rem;
-    color: var(--muted);
-    min-height: 1.1em;
   }
 
   footer {
@@ -232,10 +189,19 @@
   </div>
 
   <a class="ig" href="https://instagram.com/916Saoirse" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-      <rect x="3" y="3" width="18" height="18" rx="5"/>
-      <circle cx="12" cy="12" r="4"/>
-      <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4">
+      <defs>
+        <radialGradient id="igGradient" cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stop-color="#FEDA75"/>
+          <stop offset="20%" stop-color="#FA7E1E"/>
+          <stop offset="45%" stop-color="#D62976"/>
+          <stop offset="70%" stop-color="#962FBF"/>
+          <stop offset="100%" stop-color="#4F5BD5"/>
+        </radialGradient>
+      </defs>
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igGradient)"/>
+      <circle cx="12" cy="12" r="4" stroke="url(#igGradient)"/>
+      <circle cx="17.2" cy="6.8" r="0.6" fill="url(#igGradient)" stroke="none"/>
     </svg>
     @916Saoirse
   </a>
@@ -244,20 +210,9 @@
     <span class="eyebrow">Join the list</span>
     <p class="lead">first show news, first.</p>
 
-    <!--
-      MAILCHIMP SETUP — replace this placeholder when ready:
-      1. In Mailchimp: Audience → Signup forms → Embedded form
-      2. Copy the <form action="..."> URL (ends in /subscribe/post?u=...&id=...)
-      3. Replace the action="#" below with that URL
-      4. Add a hidden honeypot input Mailchimp gives you (name starts with "b_")
-      5. Change the input name from "EMAIL" only if Mailchimp's field name differs (usually it's EMAIL)
-      6. Remove the placeholder JS block at the bottom of this file (search "PLACEHOLDER SUBMIT")
-    -->
-    <form class="mc-form" action="#" method="post" id="signup-form">
-      <input type="email" name="EMAIL" placeholder="your email" required aria-label="Email address">
-      <button type="submit">join</button>
-    </form>
-    <p class="form-msg" id="form-msg"></p>
+    <a class="ig" href="https://docs.google.com/forms/d/e/1FAIpQLSdUlst-zaX2NF5C_GjqeCqp9LwA_b8PklfKpcJROakp_n_VGg/viewform?usp=sharing&ouid=114661325279588497289" target="_blank" rel="noopener noreferrer">
+      join the list
+    </a>
   </div>
 
 </div>
@@ -265,16 +220,6 @@
 <footer>
   new music &middot; new shows &middot; soon
 </footer>
-
-<script>
-  // PLACEHOLDER SUBMIT — remove once the Mailchimp form action above is live.
-  // This just shows a confirmation message; it does not store or send anything.
-  document.getElementById('signup-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('form-msg').textContent = "you're on the list (placeholder — connect Mailchimp to make this real)";
-    this.reset();
-  });
-</script>
 
 </body>
 </html>
